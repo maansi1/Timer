@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-500 to-purple-500">
+    <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+        <h1 class="text-2xl font-bold text-purple-600">Countdown Timer</h1>
+        <input id="timeInput" type="number" placeholder="Enter seconds"
+            class="mt-4 p-2 border rounded w-full text-center outline-none focus:border-purple-500">
+        <button onclick="startCountdown()"
+            class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">Start Countdown</button>
+        <div id="countdownDisplay" class="mt-4 p-4 bg-violet-200 text-xl font-bold rounded">00:00</div>
+    </div>
+
+    <script>
+        let countdown;
+
+        function startCountdown() {
+            clearInterval(countdown); 
+            
+            let input = document.getElementById('timeInput');
+            let display = document.getElementById('countdownDisplay');
+            let seconds = parseInt(input.value);
+
+            if (!seconds || seconds <= 0) {
+                display.innerText = "Invalid Input!";
+                return;
+            }
+
+            input.value = ""; // Clear input after starting
+            
+            function updateDisplay() {
+                let minutes = Math.floor(seconds / 60);
+                let secs = seconds % 60;
+                display.innerText = `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+
+            updateDisplay();
+
+            countdown = setInterval(() => {
+                if (seconds <= 0) {
+                    clearInterval(countdown);
+                    display.innerText = "Time's Up!";
+                } else {
+                    seconds--;
+                    updateDisplay();
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
